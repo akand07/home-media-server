@@ -1,0 +1,32 @@
+name: Home Media Server
+slug: home_media_server
+version: "0.1.1"
+description: DLNA/UPnP media server for selected Home Assistant media folders
+url: https://github.com/akand07/home-media-server
+# Abilitare SOLO dopo che il workflow ha pubblicato le immagini e i pacchetti GHCR sono pubblici:
+image: ghcr.io/akand07/{arch}-home-media-server
+startup: services
+boot: auto
+init: false
+arch:
+  - aarch64
+  - amd64
+host_network: true
+apparmor: true
+map:
+  - type: media
+    read_only: true
+options:
+  friendly_name: Home Media Server
+  network_interface: auto
+  media_dirs: /media/tv
+  inotify: true
+  strict_dlna: false
+  notify_interval: 900
+schema:
+  friendly_name: str
+  network_interface: str
+  media_dirs: str
+  inotify: bool
+  strict_dlna: bool
+  notify_interval: int(60,86400)
